@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Cambios - SSC STORE{% endblock %}
+{% block title %}Cambios - INFINITY GLASS{% endblock %}
 
 {% block content %}
 <div class="container-fluid px-0 px-md-2 py-3">
@@ -8,7 +8,7 @@
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
             <div class="d-flex align-items-center gap-2 mb-1">
-                <span class="badge rounded-pill px-3 py-1" style="background: rgba(255, 179, 0, 0.14); color: #B45309; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px;">
+                <span class="badge rounded-pill px-3 py-1" style="background: rgba(2, 132, 199, 0.14); color: var(--brand-primary); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px;">
                     TECNOLOGÍA · CONTROL DE CAMBIOS
                 </span>
             </div>
@@ -18,7 +18,7 @@
             <p class="text-muted small mb-0 mt-1">Controla si el equipo está por entregar al cliente o ya fue entregado y está a la espera de recibir el equipo para ingresarlo a inventario.</p>
         </div>
         <div class="d-flex flex-wrap align-items-center gap-2">
-            <button type="button" class="btn rounded-pill px-4 py-2 fw-bold shadow-sm d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#modalNuevoCambio" style="background: linear-gradient(135deg, #FFB300 0%, #F59E0B 100%); color: #0F172A; border: none;">
+            <button type="button" class="btn rounded-pill px-4 py-2 fw-bold shadow-sm d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#modalNuevoCambio" style="background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%); color: #FFFFFF; border: none;">
                 <i class="fa-solid fa-plus"></i> Registrar Cambio
             </button>
             {% if current_user.rol == 'admin' %}
@@ -45,7 +45,7 @@
             </div>
         </div>
         <div class="col-md-3 col-6">
-            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white" style="border-left: 4px solid #FFB300 !important;">
+            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white" style="border-left: 4px solid #0284C7 !important;">
                 <div class="d-flex align-items-center justify-content-between">
                     <div>
                         <div class="text-muted extra-small fw-bold text-uppercase">Entregado · Por Recibir</div>
@@ -168,7 +168,7 @@
                                         {% if c.estado == 'ESPERANDO_ENTREGAR' %}
                                         <form method="POST" action="{{ url_for('celulares_bp.entregar_cambio', id=c.id) }}" class="d-inline">
                                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                                            <button type="submit" class="btn btn-sm rounded-pill px-3 fw-bold shadow-sm" style="background: linear-gradient(135deg, #FFB300 0%, #F59E0B 100%); color: #0F172A; border: none;" title="Confirmar que ya se entregó al cliente (luego deberás ingresar el equipo recibido)">
+                                            <button type="submit" class="btn btn-sm rounded-pill px-3 fw-bold shadow-sm" style="background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%); color: #FFFFFF; border: none;" title="Confirmar que ya se entregó al cliente (luego deberás ingresar el equipo recibido)">
                                                 <i class="fa-solid fa-handshake me-1"></i>Marcar Entregado
                                             </button>
                                         </form>
@@ -354,7 +354,7 @@
                 </div>
                 <div class="modal-footer border-0 bg-light py-3 px-4">
                     <button type="button" class="btn btn-white bg-white border rounded-pill px-4 fw-bold text-secondary" data-bs-dismiss="modal">Cancelar</button>
-                    <button type="submit" id="btnGuardarNuevoCambio" class="btn rounded-pill px-4 fw-bold shadow-sm" style="background: linear-gradient(135deg, #FFB300 0%, #F59E0B 100%); color: #0F172A; border: none;" disabled>
+                    <button type="submit" id="btnGuardarNuevoCambio" class="btn rounded-pill px-4 fw-bold shadow-sm" style="background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%); color: #FFFFFF; border: none;" disabled>
                         <i class="fa-solid fa-check me-1"></i> Enviar a Lista de Espera
                     </button>
                 </div>

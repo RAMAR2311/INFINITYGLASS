@@ -28,8 +28,8 @@
         position: relative;
         padding: 2rem 1.25rem;
         background:
-            radial-gradient(circle at 18% 20%, rgba(255, 179, 0, 0.06) 0%, transparent 45%),
-            radial-gradient(circle at 82% 80%, rgba(255, 234, 0, 0.05) 0%, transparent 45%),
+            radial-gradient(circle at 18% 20%, rgba(2, 132, 199, 0.06) 0%, transparent 45%),
+            radial-gradient(circle at 82% 80%, rgba(14, 165, 233, 0.05) 0%, transparent 45%),
             var(--bg-canvas);
     }
 
@@ -37,15 +37,15 @@
         width: 100%;
         max-width: 1060px;
         background-color: var(--bg-surface) !important;
-        border: 1px solid var(--border-color) !important;
+        border: 1px solid var(--border-default) !important;
         border-radius: 28px !important;
-        box-shadow: 0 24px 64px -16px rgba(18, 18, 18, 0.10), 0 6px 20px -4px rgba(18, 18, 18, 0.05) !important;
+        box-shadow: 0 24px 64px -16px rgba(15, 23, 42, 0.10), 0 6px 20px -4px rgba(15, 23, 42, 0.05) !important;
         overflow: hidden;
         position: relative;
     }
 
     html.dark .ssc-login-master-card {
-        box-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 214, 0, 0.08) !important;
+        box-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(56, 189, 248, 0.12) !important;
     }
 
     .ssc-login-master-card::before {
@@ -62,15 +62,15 @@
     .ssc-brand-stage {
         position: relative;
         background:
-            radial-gradient(circle at 50% 44%, rgba(255, 179, 0, 0.13) 0%, rgba(255, 179, 0, 0.03) 48%, transparent 74%),
+            radial-gradient(circle at 50% 44%, rgba(2, 132, 199, 0.08) 0%, rgba(14, 165, 233, 0.03) 48%, transparent 74%),
             var(--bg-surface);
-        border-bottom: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-default);
     }
 
     @media (min-width: 992px) {
         .ssc-brand-stage {
             border-bottom: none;
-            border-right: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-default);
             min-height: 540px;
         }
     }
@@ -80,7 +80,7 @@
         width: auto;
         max-width: 88%;
         object-fit: contain;
-        filter: drop-shadow(0 12px 24px rgba(18, 18, 18, 0.08));
+        filter: drop-shadow(0 12px 24px rgba(15, 23, 42, 0.08));
         transition: transform 0.35s ease;
     }
 
@@ -89,7 +89,7 @@
     }
 
     html.dark .ssc-login-logo-hero {
-        filter: drop-shadow(0 14px 30px rgba(255, 179, 0, 0.14));
+        filter: drop-shadow(0 14px 30px rgba(56, 189, 248, 0.16));
     }
 
     @media (max-width: 991.98px) {
@@ -112,7 +112,7 @@
     }
 
     .ssc-feature-pill i {
-        color: var(--brand-text-accent);
+        color: var(--brand-primary);
     }
 
     .ssc-input-group {
@@ -132,7 +132,7 @@
 
     .ssc-login-input {
         background-color: var(--bg-subtle) !important;
-        border: 1.5px solid var(--border-color) !important;
+        border: 1.5px solid var(--border-default) !important;
         color: var(--text-primary) !important;
         border-radius: 14px !important;
         padding: 0.9rem 1rem 0.9rem 2.75rem !important;
@@ -146,8 +146,8 @@
     }
 
     .ssc-login-input:focus {
-        border-color: var(--brand-primary) !important;
-        box-shadow: 0 0 0 0.24rem var(--focus-ring) !important;
+        border-color: var(--border-focus) !important;
+        box-shadow: 0 0 0 0.24rem var(--ring-focus) !important;
         background-color: var(--bg-surface) !important;
     }
 
@@ -165,13 +165,13 @@
     }
 
     .ssc-pass-toggle:hover {
-        color: var(--brand-text-accent);
+        color: var(--brand-primary);
     }
 
     .ssc-btn-login {
         background: var(--brand-primary) !important;
-        color: #121212 !important;
-        font-family: 'Montserrat', 'Inter', sans-serif;
+        color: var(--brand-primary-text) !important;
+        font-family: 'Montserrat', 'Barlow Condensed', 'Inter', sans-serif;
         font-weight: 800;
         font-size: 0.98rem;
         letter-spacing: 0.04em;
@@ -180,15 +180,15 @@
         border-radius: 14px !important;
         padding: 0.98rem 1.5rem;
         transition: all 0.2s ease;
-        box-shadow: 0 8px 20px rgba(255, 179, 0, 0.30);
+        box-shadow: 0 8px 20px var(--ring-focus);
     }
 
     .ssc-btn-login:hover,
     .ssc-btn-login:focus {
         background: var(--brand-primary-hover) !important;
-        color: #121212 !important;
+        color: var(--brand-primary-text) !important;
         transform: translateY(-2px);
-        box-shadow: 0 12px 26px rgba(255, 234, 0, 0.38);
+        box-shadow: 0 12px 26px var(--ring-focus);
     }
 
     .ssc-login-theme-btn {
@@ -204,8 +204,8 @@
 </style>
 
 <button type="button" id="btnLoginThemeToggle" onclick="toggleTheme()" aria-label="Cambiar tema claro u oscuro" class="btn btn-sm rounded-pill px-3 py-2 fw-semibold d-flex align-items-center gap-2 ssc-login-theme-btn">
-    <i class="fa-solid fa-sun text-warning" id="loginThemeToggleIcon"></i>
-    <span id="loginThemeToggleText">Modo Claro</span>
+    <i class="fa-solid fa-moon" id="loginThemeToggleIcon"></i>
+    <span id="loginThemeToggleText">Modo Oscuro</span>
 </button>
 
 <div class="ssc-login-shell">
@@ -214,30 +214,30 @@
             <!-- Panel Izquierdo: Exhibición de Marca y Logo Grande -->
             <div class="col-12 col-lg-7 ssc-brand-stage d-flex flex-column justify-content-center align-items-center text-center p-4 p-md-5">
                 <div class="mb-3 mb-lg-4 w-100 d-flex justify-content-center">
-                    <img src="{{ url_for('static', filename='img/logo_light.png') }}" alt="SSC STORE - Todo en un solo lugar" class="ssc-login-logo-hero brand-logo-light">
-                    <img src="{{ url_for('static', filename='img/logo_dark.png') }}" alt="SSC STORE - Todo en un solo lugar" class="ssc-login-logo-hero brand-logo-dark">
+                    <img src="{{ url_for('static', filename='img/logo_light.png') }}?v=4" alt="INFINITY GLASS - Celulares, Accesorios y Servicio Técnico" class="ssc-login-logo-hero brand-logo-light">
+                    <img src="{{ url_for('static', filename='img/logo_dark.png') }}?v=4" alt="INFINITY GLASS - Celulares, Accesorios y Servicio Técnico" class="ssc-login-logo-hero brand-logo-dark">
                 </div>
 
                 <div class="d-flex align-items-center justify-content-center gap-3 mb-3 w-75">
-                    <span style="height: 1px; flex: 1; background: var(--border-color);"></span>
-                    <span class="font-brand-subtitle" style="font-size: 0.72rem; color: var(--brand-text-accent); letter-spacing: 0.22em;">TODO EN UN SOLO LUGAR</span>
-                    <span style="height: 1px; flex: 1; background: var(--border-color);"></span>
+                    <span style="height: 1px; flex: 1; background: var(--border-default);"></span>
+                    <span class="font-brand-subtitle" style="font-size: 0.72rem; color: var(--brand-primary); letter-spacing: 0.15em;">CELULARES, ACCESORIOS Y SERVICIO TÉCNICO</span>
+                    <span style="height: 1px; flex: 1; background: var(--border-default);"></span>
                 </div>
 
                 <div class="d-none d-sm-flex flex-wrap justify-content-center gap-2 mt-1">
                     <span class="ssc-feature-pill"><i class="fa-solid fa-cash-register"></i> POS Multisede</span>
-                    <span class="ssc-feature-pill"><i class="fa-solid fa-boxes-stacked"></i> Inventarios &amp; Traslados</span>
-                    <span class="ssc-feature-pill"><i class="fa-solid fa-shield-halved"></i> Cuentas &amp; Arqueo</span>
+                    <span class="ssc-feature-pill"><i class="fa-solid fa-screwdriver-wrench"></i> Servicio Técnico</span>
+                    <span class="ssc-feature-pill"><i class="fa-solid fa-boxes-stacked"></i> Inventarios &amp; Arqueo</span>
                 </div>
             </div>
 
             <!-- Panel Derecho: Formulario de Acceso -->
             <div class="col-12 col-lg-5 d-flex flex-column justify-content-center p-4 p-sm-5">
                 <div class="mb-4">
-                    <span class="badge rounded-pill px-3 py-1 mb-2" style="background: var(--brand-active-bg); color: var(--brand-text-accent); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;">
+                    <span class="badge rounded-pill px-3 py-1 mb-2" style="background: var(--sidebar-active-bg); color: var(--brand-primary); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;">
                         ACCESO OPERATIVO
                     </span>
-                    <h1 class="font-brand-display mb-1" style="font-size: 1.85rem; color: var(--text-primary);">SSC STORE</h1>
+                    <h1 class="font-brand-display mb-1" style="font-size: 1.85rem; color: var(--text-primary);">INFINITY GLASS</h1>
                     <p class="small mb-0" style="color: var(--text-secondary);">Ingresa tus credenciales para iniciar tu jornada comercial.</p>
                 </div>
 
@@ -248,7 +248,7 @@
                         <label class="form-label fw-semibold small text-uppercase" style="color: var(--text-secondary); font-size: 0.72rem; letter-spacing: 0.05em;">Correo Electrónico</label>
                         <div class="ssc-input-group">
                             <i class="fa-regular fa-envelope ssc-input-icon"></i>
-                            <input type="email" class="form-control ssc-login-input" name="email" required autofocus placeholder="usuario@sscstore.com">
+                            <input type="email" class="form-control ssc-login-input" name="email" required autofocus placeholder="usuario@infinityglass.com">
                         </div>
                     </div>
 
@@ -270,9 +270,9 @@
                     </div>
                 </form>
 
-                <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center small" style="border-color: var(--border-color) !important; color: var(--text-secondary); font-size: 0.75rem;">
-                    <span><i class="fa-solid fa-lock me-1" style="color: var(--brand-text-accent);"></i> Sesión cifrada</span>
-                    <span class="font-mono-data fw-bold">SSC STORE POS</span>
+                <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center small" style="border-color: var(--border-default) !important; color: var(--text-secondary); font-size: 0.75rem;">
+                    <span><i class="fa-solid fa-lock me-1" style="color: var(--brand-primary);"></i> Sesión cifrada</span>
+                    <span class="font-mono-data fw-bold">INFINITY GLASS POS</span>
                 </div>
             </div>
         </div>

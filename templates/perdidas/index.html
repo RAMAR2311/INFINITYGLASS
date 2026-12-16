@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Módulo de Pérdidas - SSC STORE{% endblock %}
+{% block title %}Módulo de Pérdidas - INFINITY GLASS{% endblock %}
 
 {% block content %}
 <style>
@@ -13,8 +13,8 @@
         position: relative;
         overflow: hidden;
         transition: all 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
-        --pk-accent: #FFB300;
-        --pk-soft: rgba(255, 179, 0, 0.14);
+        --pk-accent: #0284C7;
+        --pk-soft: rgba(2, 132, 199, 0.14);
     }
     .perdida-kpi-card::before {
         content: "";
@@ -91,7 +91,7 @@
     {% set pct_acc = ((perdida_accesorios|float / tp_num) * 100) if tp_num > 0 else 0 %}
     <div class="row g-3 mb-4">
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="perdida-kpi-card h-100 d-flex flex-column justify-content-between" style="--pk-accent: #FFB300; --pk-soft: rgba(255, 179, 0, 0.16);">
+            <div class="perdida-kpi-card h-100 d-flex flex-column justify-content-between" style="--pk-accent: #0284C7; --pk-soft: rgba(2, 132, 199, 0.16);">
                 <div class="d-flex justify-content-between align-items-start gap-2">
                     <div>
                         <span class="perdida-kpi-pill mb-2" style="color: var(--brand-text-accent);"><i class="fa-solid fa-triangle-exclamation"></i> IMPACTO TOTAL</span>
@@ -106,7 +106,7 @@
             </div>
         </div>
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="perdida-kpi-card h-100 d-flex flex-column justify-content-between" style="--pk-accent: #FFB300; --pk-soft: rgba(255, 179, 0, 0.16);">
+            <div class="perdida-kpi-card h-100 d-flex flex-column justify-content-between" style="--pk-accent: #0284C7; --pk-soft: rgba(2, 132, 199, 0.16);">
                 <div class="d-flex justify-content-between align-items-start gap-2">
                     <div>
                         <span class="perdida-kpi-pill mb-2" style="color: var(--brand-text-accent);"><i class="fa-solid fa-cubes"></i> VOLUMEN</span>
@@ -267,7 +267,7 @@
 <div class="modal fade" id="modalMotivoPerdida" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
-            <div class="modal-header border-0" style="background: var(--brand-primary); color: #121212;">
+            <div class="modal-header border-0" style="background: var(--brand-primary); color: var(--brand-primary-text);">
                 <h5 class="modal-title fw-bold"><i class="fa-solid fa-pen-to-square me-2"></i>Motivo de Venta Bajo Costo</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>

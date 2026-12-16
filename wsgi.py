@@ -15,15 +15,15 @@ with app.app_context():
     db.create_all()
     os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
-    if not User.query.filter_by(email='admin@sscstore.com').first():
+    if not User.query.filter_by(email='admin@infinityglass.com').first():
         db.session.add(User(
             nombre='Administrador Principal',
-            email='admin@sscstore.com',
+            email='admin@infinityglass.com',
             password_hash=generate_password_hash('Admin123'),
             rol='admin'
         ))
         db.session.commit()
-        print("[INFO] Usuario maestro 'admin@sscstore.com' fue creado automáticamente.")
+        print("[INFO] Usuario maestro 'admin@infinityglass.com' fue creado automáticamente.")
 
 if __name__ == '__main__':
     app.run()

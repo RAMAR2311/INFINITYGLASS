@@ -39,11 +39,11 @@
             
             <!-- Encabezado Ticket / Documento Contable -->
             <div class="text-center mb-5 pb-3 border-bottom">
-                <img src="{{ url_for('static', filename='img/logo_light.png') }}" alt="Logo SSC STORE" style="max-height: 52px; width: auto;" class="mb-2 brand-logo-light d-print-none">
-                <img src="{{ url_for('static', filename='img/logo_dark.png') }}" alt="Logo SSC STORE" style="max-height: 52px; width: auto;" class="mb-2 brand-logo-dark d-print-none">
-                <img src="{{ url_for('static', filename='img/logo_ticket.png') }}?v=3" alt="Logo SSC STORE" style="max-height: 48px; width: auto;" class="mb-2 d-none d-print-inline-block">
-                <h1 class="font-brand-display text-brand-black mb-1">SSC STORE</h1>
-                <p class="font-brand-subtitle small mb-2" style="color: var(--brand-text-accent);">TODO EN UN SOLO LUGAR</p>
+                <img src="{{ url_for('static', filename='img/logo_light.png') }}?v=4" alt="Logo INFINITY GLASS" style="max-height: 66px; width: auto;" class="mb-2 brand-logo-light d-print-none">
+                <img src="{{ url_for('static', filename='img/logo_dark.png') }}?v=4" alt="Logo INFINITY GLASS" style="max-height: 66px; width: auto;" class="mb-2 brand-logo-dark d-print-none">
+                <img src="{{ url_for('static', filename='img/logo_ticket.png') }}?v=4" alt="Logo INFINITY GLASS" style="max-height: 58px; width: auto;" class="mb-2 d-none d-print-inline-block">
+                <h1 class="font-brand-display text-brand-black mb-1">INFINITY GLASS</h1>
+                <p class="font-brand-subtitle small mb-2" style="color: var(--brand-primary);">CELULARES, ACCESORIOS Y SERVICIO TÉCNICO</p>
                 <h4 class="text-muted fw-semibold">INFORME CONTABLE DE CIERRE DE CAJA DE CELULARES</h4>
                 <p class="mb-0 text-secondary">
                     Período: <strong>{{ fecha_inicio }}</strong> hasta <strong>{{ fecha_fin }}</strong>
@@ -89,7 +89,7 @@
             <h5 class="fw-bold text-brand-black mb-3 border-bottom pb-2">📋 Desglose Analítico por Cierres de Día</h5>
             <div class="table-responsive">
                 <table class="table table-bordered table-sm fw-semibold mb-0 table-hover align-middle">
-                    <thead class="table-light text-center text-uppercase" style="font-size: 0.85rem; border-bottom: 2px solid #FFB300 !important;">
+                    <thead class="table-light text-center text-uppercase" style="font-size: 0.85rem; border-bottom: 2px solid var(--brand-primary) !important;">
                         <tr>
                             <th width="15%">Fecha</th>
                             <th width="25%">Cajero(a)</th>
@@ -105,7 +105,7 @@
                             <td class="text-truncate text-center" style="max-width:150px;" title="{{ arqueo.cajero.nombre }}">{{ arqueo.cajero.nombre }}</td>
                             <td class="text-end text-success fw-bold">${{ (arqueo.total_efectivo_sistema)|cop }}</td>
                             <td class="text-end text-info fw-bold">${{ (arqueo.total_transferencia_sistema)|cop }}</td>
-                            <td class="text-end font-mono-data fw-bolder bg-light border-start border-end" style="color: var(--brand-text-accent);">${{ (arqueo.total_efectivo_sistema + arqueo.total_transferencia_sistema)|cop }}</td>
+                            <td class="text-end font-mono-data fw-bolder bg-light border-start border-end" style="color: var(--totalizer-color);">${{ (arqueo.total_efectivo_sistema + arqueo.total_transferencia_sistema)|cop }}</td>
                         </tr>
                         {% else %}
                         <tr>
@@ -126,7 +126,7 @@
             </h5>
             <div class="table-responsive">
                 <table class="table table-bordered table-sm fw-semibold mb-0 table-hover align-middle">
-                    <thead class="table-light text-center text-uppercase" style="font-size: 0.85rem; border-bottom: 2px solid #FFB300 !important;">
+                    <thead class="table-light text-center text-uppercase" style="font-size: 0.85rem; border-bottom: 2px solid var(--brand-primary) !important;">
                         <tr>
                             <th width="10%">Ticket ID</th>
                             <th width="12%">Hora</th>
@@ -187,7 +187,7 @@
                                     {% endfor %}
                                 </ul>
                             </td>
-                            <td class="text-end fw-bold text-brand-black fs-6">${{ (v.monto_total)|cop }}</td>
+                            <td class="text-end font-mono-data fw-bold text-brand-black fs-6" style="color: var(--totalizer-color) !important;">${{ (v.monto_total)|cop }}</td>
                         </tr>
                         {% else %}
                         <tr>
@@ -217,24 +217,29 @@
 
 <style>
 @media print {
-    body {
-        background-color: white !important;
+    html, body, html.dark, html.dark body,
+    html[data-bs-theme="dark"], html[data-bs-theme="dark"] body {
+        background: #FFFFFF !important;
+        background-color: #FFFFFF !important;
+        color: #000000 !important;
         margin: 0; padding: 0;
         font-size: 11pt;
     }
     main > nav, header, footer, .sidebar, .d-print-none {
         display: none !important;
     }
-    .printable-document {
+    .printable-document, .printable-document * {
+        background: #FFFFFF !important;
+        background-color: #FFFFFF !important;
+        background-image: none !important;
+        color: #000000 !important;
         box-shadow: none !important;
+    }
+    .printable-document {
         border: none !important;
         padding: 0 !important;
         margin-bottom: 2rem !important;
         page-break-inside: avoid;
-    }
-    * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
     }
     .d-print-flex {
         display: flex !important;

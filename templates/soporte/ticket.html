@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orden de Servicio Técnico #{{ orden.id }} - INFINITY GLASS</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@600&display=swap" rel="stylesheet">
+    <style>
+        @page {
+            size: 80mm auto;
+            margin: 0;
+        }
+        body {
+            background-color: #555555;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace, sans-serif;
+            font-variant-numeric: tabular-nums;
+        }
+        .ticket {
+            background-color: #FFFFFF;
+            width: 100%;
+            max-width: 80mm;
+            padding: 16px 14px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            color: #121212;
+            box-sizing: border-box;
+            font-size: 0.78rem;
+            line-height: 1.38;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px dashed #121212;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+        .logo-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.45rem;
+            font-weight: 800;
+            margin: 2px 0;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+        }
+        .logo-sub {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin: 0 0 6px 0;
+        }
+        .order-pill {
+            background: #0F172A;
+            color: #FFFFFF;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            margin-bottom: 4px;
+        }
+        .section {
+            border-bottom: 1px dashed #121212;
+            padding: 7px 0;
+        }
+        .section-title {
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.06em;
+            margin-bottom: 4px;
+        }
+        .row-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 2px;
+        }
+        .total-box {
+            margin-top: 8px;
+            padding: 8px 10px;
+            background-color: rgba(2, 132, 199, 0.08);
+            color: #0284C7;
+            border: 1px solid #E2E8F0;
+            border-bottom: 2px solid #0284C7;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+        .warranty-box {
+            font-size: 0.68rem;
+            text-align: justify;
+            line-height: 1.3;
+            padding: 8px 0;
+            border-bottom: 1px dashed #121212;
+        }
+        .signature-box {
+            margin-top: 28px;
+            border-top: 1px solid #121212;
+            width: 82%;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+            padding-top: 4px;
+            font-size: 0.72rem;
+        }
+        .btn-print {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #0284C7;
+            color: #FFFFFF;
+            border: none;
+            font-size: 0.9rem;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 14px;
+            font-family: inherit;
+            text-align: center;
+            text-decoration: none;
+            box-sizing: border-box;
+        }
+        .btn-back {
+            background-color: #0F172A;
+            margin-top: 8px;
+        }
+        @media print {
+            @page {
+                size: 80mm auto;
+                margin: 0;
+            }
+            html, body {
+                height: auto !important;
+                overflow: visible !important;
+                background: #FFFFFF !important;
+                background-color: #FFFFFF !important;
+                color: #000000 !important;
+                padding: 0 !important;
+                display: block !important;
+            }
+            .ticket {
+                background: #FFFFFF !important;
+                background-color: #FFFFFF !important;
+                color: #000000 !important;
+                box-shadow: none !important;
+                max-width: 80mm !important;
+                width: 100% !important;
+                padding: 4px 6px !important;
+                margin: 0 auto !important;
+                border: none !important;
+            }
+            .ticket * {
+                background: transparent !important;
+                background-color: transparent !important;
+                background-image: none !important;
+                color: #000000 !important;
+                box-shadow: none !important;
+                text-shadow: none !important;
+            }
+            .order-pill {
+                border: 1px solid #000000 !important;
+            }
+            .total-box {
+                border: none !important;
+                border-top: 1px dashed #000000 !important;
+                border-bottom: 1px dashed #000000 !important;
+                padding: 6px 0 !important;
+            }
+            .d-print-none {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="ticket">
+    <div class="header">
+        <img src="{{ url_for('static', filename='img/logo_ticket.png') }}?v=4" alt="Logo INFINITY GLASS" style="max-height: 54px; width: auto; margin-bottom: 4px;">
+        <div class="logo-title">INFINITY GLASS</div>
+        <div class="logo-sub">CELULARES, ACCESORIOS Y SERVICIO TÉCNICO</div>
+        <div class="order-pill">ORDEN DE SERVICIO #{{ "%05d"|format(orden.id) }}</div>
+        <div style="font-size: 0.72rem;">
+            Ingreso: {{ orden.fecha_ingreso.strftime('%d/%m/%Y %I:%M %p') if orden.fecha_ingreso else '-' }}
+        </div>
+        {% if orden.fecha_entrega_estimada %}
+        <div style="font-size: 0.72rem;">
+            Entrega Est.: <strong>{{ orden.fecha_entrega_estimada.strftime('%d/%m/%Y') }}</strong>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="section">
+        <div class="section-title">RECEPCIÓN Y CLIENTE</div>
+        <div class="row-line"><span>Origen:</span><strong>{{ orden.origen|upper }}</strong></div>
+        <div class="row-line"><span>Estado:</span><strong>{{ orden.estado|replace('_', ' ') }}</strong></div>
+        {% if orden.cliente_nombre %}
+        <div class="row-line"><span>Cliente:</span><strong>{{ orden.cliente_nombre }}</strong></div>
+        {% endif %}
+        {% if orden.cliente_telefono %}
+        <div class="row-line"><span>Teléfono:</span><strong>{{ orden.cliente_telefono }}</strong></div>
+        {% endif %}
+        <div class="row-line"><span>Técnico:</span><strong>{{ orden.tecnico_nombre }}</strong></div>
+        {% if orden.asesor_nombre %}
+        <div class="row-line"><span>Asesor:</span><strong>{{ orden.asesor_nombre }}</strong></div>
+        {% endif %}
+    </div>
+
+    <div class="section">
+        <div class="section-title">EQUIPO E IDENTIFICACIÓN</div>
+        <div><strong>Equipo:</strong> {{ orden.equipo_nombre }}</div>
+        {% if orden.imei %}
+        <div><strong>IMEI / Serial:</strong> {{ orden.imei }}</div>
+        {% endif %}
+        {% if orden.tipo_arreglo %}
+        <div><strong>Servicio:</strong> {{ orden.tipo_arreglo }}</div>
+        {% endif %}
+    </div>
+
+    <div class="section">
+        <div class="section-title">DIAGNÓSTICO Y FALLA REPORTADA</div>
+        <div><strong>Falla Reportada:</strong> {{ orden.falla_reportada }}</div>
+        {% if orden.diagnostico %}
+        <div style="margin-top: 4px;"><strong>Diagnóstico Técnico:</strong> {{ orden.diagnostico }}</div>
+        {% endif %}
+        {% if orden.trabajo_realizado %}
+        <div style="margin-top: 4px;"><strong>Trabajo Realizado:</strong> {{ orden.trabajo_realizado }}</div>
+        {% endif %}
+        <div class="total-box">
+            <span>COSTO ESTIMADO / REP:</span>
+            <span>${{ (orden.costo_reparacion or 0)|cop }}</span>
+        </div>
+    </div>
+
+    <div class="warranty-box">
+        <strong>GARANTÍA Y CONDICIONES DE SERVICIO TÉCNICO:</strong>
+        El diagnóstico técnico no garantiza reparación en equipos con humedad, sulfatación, golpes previos o placas manipuladas. Toda reparación cuenta con garantía de 30 días únicamente sobre el repuesto o mano de obra intervenida, siempre que los sellos de seguridad de INFINITY GLASS permanezcan intactos. El establecimiento no se responsabiliza por pérdida de datos; se recomienda copia de seguridad previa. Pasados 30 días desde el aviso de entrega sin retiro del equipo, se aplicará tarifa de bodegaje.
+    </div>
+
+    <div class="signature-box">Firma Cliente (Acepta Recepción)</div>
+    <div class="signature-box">Recibe / Técnico INFINITY GLASS</div>
+
+    <div style="text-align: center; margin-top: 12px; font-size: 0.7rem; font-weight: 700;">
+        INFINITY GLASS &bull; Soporte Técnico Especializado
+    </div>
+
+    <div class="d-print-none">
+        <button type="button" class="btn-print" onclick="window.print()">[ IMPRIMIR ORDEN (58mm / 80mm) ]</button>
+        <a href="{{ url_for('soporte_bp.index') }}" class="btn-print btn-back">[ VOLVER A SOPORTE ]</a>
+    </div>
+</div>
+</body>
+</html>

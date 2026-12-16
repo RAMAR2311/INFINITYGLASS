@@ -2,7 +2,7 @@ import psycopg2
 import os
 
 # Intenta obtener la URL de la base de datos desde las variables de entorno
-db_url = os.environ.get('DATABASE_URL', 'postgresql://postgres:admin123@localhost:5432/RC')
+db_url = os.environ.get('DATABASE_URL', 'postgresql://postgres:admin123@localhost:5432/INFINITYGLASS')
 
 try:
     print(f"Conectando a la base de datos...")

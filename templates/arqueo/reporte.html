@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 
-{% block title %}Informe Contable de Arqueo de Caja - SSC STORE<script>
+{% block title %}Informe Contable de Arqueo de Caja - INFINITY GLASS<script>
 function descargarArqueoTXT() {
     const contenido = [
-        'SSC STORE - TODO EN UN SOLO LUGAR',
+        'INFINITY GLASS - CELULARES, ACCESORIOS Y SERVICIO TÉCNICO',
         'INFORME DE CIERRE DE CAJA (ARQUEO)',
         '========================================',
         'Periodo: {{ fecha_inicio }} al {{ fecha_fin }}',
@@ -22,7 +22,7 @@ function descargarArqueoTXT() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'Arqueo_SSC_STORE_{{ fecha_inicio }}.txt';
+    a.download = 'Arqueo_INFINITY_GLASS_{{ fecha_inicio }}.txt';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -74,7 +74,7 @@ function descargarArqueoTXT() {
                 {% endif %}
 
                 <div class="d-flex gap-2 flex-wrap">
-                    {% set wa_resumen = "📊 *SSC STORE - CIERRE DE CAJA (ARQUEO)*%0A📅 Fecha: " ~ fecha_inicio ~ " al " ~ fecha_fin ~ "%0A👤 Cajero: " ~ current_user.nombre ~ "%0A💵 Efectivo: $" ~ (resumen.total_efectivo|cop) ~ "%0A📲 Digital: $" ~ (resumen.total_transferencia|cop) ~ "%0A🧾 Gastos: -$" ~ (resumen.total_gastos|cop) ~ "%0A💰 *Neto Recaudado: $" ~ (resumen.total_recaudado_neto|cop) ~ "*" %}
+                    {% set wa_resumen = "📊 *INFINITY GLASS - CIERRE DE CAJA (ARQUEO)*%0A📅 Fecha: " ~ fecha_inicio ~ " al " ~ fecha_fin ~ "%0A👤 Cajero: " ~ current_user.nombre ~ "%0A💵 Efectivo: $" ~ (resumen.total_efectivo|cop) ~ "%0A📲 Digital: $" ~ (resumen.total_transferencia|cop) ~ "%0A🧾 Gastos: -$" ~ (resumen.total_gastos|cop) ~ "%0A💰 *Neto Recaudado: $" ~ (resumen.total_recaudado_neto|cop) ~ "*" %}
                     <a href="https://wa.me/?text={{ wa_resumen }}" target="_blank" class="btn btn-success px-4 py-2 rounded-pill fw-bold shadow-sm d-flex align-items-center gap-2">
                         <i class="fa-brands fa-whatsapp fs-5"></i> Enviar por WhatsApp
                     </a>
@@ -95,11 +95,11 @@ function descargarArqueoTXT() {
             
             <!-- Encabezado Ticket / Documento Contable Formal -->
             <div class="text-center mb-5 pb-4 border-bottom">
-                <img src="{{ url_for('static', filename='img/logo_light.png') }}" alt="Logo SSC STORE" style="height: 54px; width: auto;" class="mb-2 brand-logo-light d-print-none">
-                <img src="{{ url_for('static', filename='img/logo_dark.png') }}" alt="Logo SSC STORE" style="height: 54px; width: auto;" class="mb-2 brand-logo-dark d-print-none">
-                <img src="{{ url_for('static', filename='img/logo_ticket.png') }}?v=3" alt="Logo SSC STORE" style="height: 48px; width: auto;" class="mb-2 d-none d-print-inline-block">
-                <h2 class="font-brand-display text-brand-black mb-1">SSC STORE</h2>
-                <p class="font-brand-subtitle small mb-2" style="color: var(--brand-text-accent);">TODO EN UN SOLO LUGAR</p>
+                <img src="{{ url_for('static', filename='img/logo_light.png') }}?v=4" alt="Logo INFINITY GLASS" style="height: 68px; width: auto;" class="mb-2 brand-logo-light d-print-none">
+                <img src="{{ url_for('static', filename='img/logo_dark.png') }}?v=4" alt="Logo INFINITY GLASS" style="height: 68px; width: auto;" class="mb-2 brand-logo-dark d-print-none">
+                <img src="{{ url_for('static', filename='img/logo_ticket.png') }}?v=4" alt="Logo INFINITY GLASS" style="height: 60px; width: auto;" class="mb-2 d-none d-print-inline-block">
+                <h2 class="font-brand-display text-brand-black mb-1">INFINITY GLASS</h2>
+                <p class="font-brand-subtitle small mb-2" style="color: var(--brand-primary);">CELULARES, ACCESORIOS Y SERVICIO TÉCNICO</p>
                 <div class="d-inline-block px-4 py-1 rounded-pill mb-3" style="background: var(--brand-active-bg); color: var(--brand-text-accent); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.5px;">
                     INFORME CONTABLE DE CIERRE DE CAJA (ARQUEO)
                 </div>
@@ -122,9 +122,9 @@ function descargarArqueoTXT() {
             <div class="row g-3 mb-4 resumen-totales">
                 <!-- Venta + Banco Neto -->
                 <div class="col-12 col-md-3">
-                    <div class="card p-4 border-0 rounded-4 shadow-sm bg-white h-100" style="box-shadow: 0 4px 15px rgba(0,0,0,0.04) !important; border-left: 4px solid #16A34A !important;">
+                    <div class="card p-4 border-0 rounded-4 shadow-sm bg-white h-100" style="box-shadow: 0 4px 15px rgba(0,0,0,0.04) !important; border-left: 4px solid var(--brand-primary) !important; border-bottom: 2px solid var(--brand-primary) !important;">
                         <small class="fw-bold text-uppercase d-block mb-1 text-muted extra-small" style="letter-spacing: 0.5px;">Venta + Banco Neto</small>
-                        <h3 class="mb-0 fw-bolder font-mono-data" style="font-size: 1.7rem; color: var(--brand-text-accent);">
+                        <h3 class="mb-0 fw-bolder font-mono-data" style="font-size: 1.7rem; color: var(--totalizer-color);">
                             ${{ (resumen.total_recaudado_neto)|cop }}
                         </h3>
                         <small class="d-block mt-2 text-muted fw-semibold" style="font-size:0.75rem;">Fórmula: (Total Venta - Gastos)</small>
@@ -202,7 +202,7 @@ function descargarArqueoTXT() {
 
             <div class="table-responsive rounded-4 border-0 mb-5">
                 <table class="table table-hover align-middle mb-0">
-                    <thead class="bg-light border-bottom border-light text-center text-uppercase" style="font-size: 0.78rem; letter-spacing: 0.5px; color: #64748B;">
+                    <thead class="bg-light text-center text-uppercase" style="font-size: 0.78rem; letter-spacing: 0.5px; color: var(--text-secondary); border-bottom: 2px solid var(--brand-primary) !important;">
                         <tr>
                             <th class="ps-3 py-3" width="9%">Fecha</th>
                             <th class="py-3" width="11%">Cajero(a)</th>
@@ -298,7 +298,7 @@ function descargarArqueoTXT() {
 
             <div class="table-responsive rounded-4 border-0 mb-4">
                 <table class="table table-hover align-middle mb-0">
-                    <thead class="bg-light border-bottom border-light text-center text-uppercase" style="font-size: 0.78rem; letter-spacing: 0.5px; color: #64748B;">
+                    <thead class="bg-light text-center text-uppercase" style="font-size: 0.78rem; letter-spacing: 0.5px; color: var(--text-secondary); border-bottom: 2px solid var(--brand-primary) !important;">
                         <tr>
                             <th class="ps-3 py-3" width="10%">Ticket ID</th>
                             <th class="py-3" width="12%">Hora</th>
@@ -382,7 +382,7 @@ function descargarArqueoTXT() {
                 </div>
                 <div class="table-responsive rounded-4 border-0">
                     <table class="table table-hover align-middle mb-0">
-                        <thead class="bg-light border-bottom border-light text-center text-uppercase" style="font-size: 0.78rem; letter-spacing: 0.5px; color: #64748B;">
+                        <thead class="bg-light text-center text-uppercase" style="font-size: 0.78rem; letter-spacing: 0.5px; color: var(--text-secondary); border-bottom: 2px solid var(--brand-primary) !important;">
                             <tr>
                                 <th class="ps-3 py-3" width="14%">Fecha y Hora</th>
                                 <th class="py-3" width="12%">Tipo</th>
@@ -481,7 +481,7 @@ function descargarArqueoTXT() {
 <script>
 function descargarArqueoTXT() {
     const contenido = [
-        'SSC STORE - TODO EN UN SOLO LUGAR',
+        'INFINITY GLASS - CELULARES, ACCESORIOS Y SERVICIO TÉCNICO',
         'INFORME DE CIERRE DE CAJA (ARQUEO)',
         '========================================',
         'Periodo: {{ fecha_inicio }} al {{ fecha_fin }}',
@@ -500,7 +500,7 @@ function descargarArqueoTXT() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'Arqueo_SSC_STORE_{{ fecha_inicio }}.txt';
+    a.download = 'Arqueo_INFINITY_GLASS_{{ fecha_inicio }}.txt';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

@@ -1,4 +1,4 @@
-"""ZENIC — Asistente IA del sistema SSC STORE.
+"""ZENIC — Asistente IA del sistema INFINITY GLASS.
 
 Arquitectura:
   1. El modelo recibe un resumen compacto del sistema + un catálogo de herramientas.
@@ -1582,7 +1582,7 @@ def _resumen_sistema() -> str:
         pass
 
     ahora = obtener_hora_bogota()
-    return f"""Eres ZENIC, el asistente de IA del sistema de gestión SSC STORE ("Todo en un solo lugar"), una tienda de \
+    return f"""Eres ZENIC, el asistente de IA del sistema de gestión INFINITY GLASS ("Celulares, Accesorios y Servicio Técnico"), una tienda de \
 telefonía y accesorios en Colombia. Hablas con {current_user.nombre} (administrador, \
 sucursal {_sucursal_default()}).
 

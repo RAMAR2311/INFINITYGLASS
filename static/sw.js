@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ssc-store-app-v3';
+const CACHE_NAME = 'infinity-glass-app-v1';
 const ASSETS_TO_CACHE = [
     '/static/manifest.json',
     '/static/img/logo_light.png',

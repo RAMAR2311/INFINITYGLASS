@@ -40,11 +40,11 @@
             
             <!-- Cabecera Oficial -->
             <div class="text-center mb-5 pb-4 border-bottom d-print-block">
-                <img src="{{ url_for('static', filename='img/logo_light.png') }}" alt="SSC STORE" style="max-height: 54px; width: auto;" class="mb-2 brand-logo-light d-print-none">
-                <img src="{{ url_for('static', filename='img/logo_dark.png') }}" alt="SSC STORE" style="max-height: 54px; width: auto;" class="mb-2 brand-logo-dark d-print-none">
-                <img src="{{ url_for('static', filename='img/logo_ticket.png') }}?v=3" alt="SSC STORE" style="max-height: 50px; width: auto;" class="mb-2 d-none d-print-inline-block">
-                <h2 class="font-brand-display text-brand-black mb-1">SSC STORE</h2>
-                <p class="font-brand-subtitle small mb-2" style="color: var(--brand-text-accent);">TODO EN UN SOLO LUGAR</p>
+                <img src="{{ url_for('static', filename='img/logo_light.png') }}?v=4" alt="INFINITY GLASS" style="max-height: 68px; width: auto;" class="mb-2 brand-logo-light d-print-none">
+                <img src="{{ url_for('static', filename='img/logo_dark.png') }}?v=4" alt="INFINITY GLASS" style="max-height: 68px; width: auto;" class="mb-2 brand-logo-dark d-print-none">
+                <img src="{{ url_for('static', filename='img/logo_ticket.png') }}?v=4" alt="INFINITY GLASS" style="max-height: 60px; width: auto;" class="mb-2 d-none d-print-inline-block">
+                <h2 class="font-brand-display text-brand-black mb-1">INFINITY GLASS</h2>
+                <p class="font-brand-subtitle small mb-2" style="color: var(--brand-primary);">CELULARES, ACCESORIOS Y SERVICIO TÉCNICO</p>
                 <div class="badge bg-dark px-3 py-2 text-uppercase mb-2" style="letter-spacing: 1px;">
                     Ámbito: {% if datos.ambito == 'consolidado' %}Consolidado General (Todas las Tiendas){% else %}{{ datos.ambito }}{% endif %}
                 </div>
@@ -112,9 +112,9 @@
                     </tr>
                     {% endif %}
 
-                    <tr class="border-top text-brand-black fw-bolder bg-light" style="border-bottom: 2px solid #FFB300 !important;">
+                    <tr class="border-top text-brand-black fw-bolder bg-light" style="border-bottom: 2px solid var(--brand-primary) !important;">
                         <td class="p-3 text-uppercase" style="color: var(--text-secondary);">Σ TOTAL INGRESOS OPERACIONALES (VENTAS BRUTAS)</td>
-                        <td class="text-end p-3 fs-5 font-mono-data" style="color: var(--brand-text-accent);">${{ (datos.total_ingresos)|cop }}</td>
+                        <td class="text-end p-3 fs-5 font-mono-data" style="color: var(--totalizer-color);">${{ (datos.total_ingresos)|cop }}</td>
                     </tr>
                 </tbody>
             </table>
@@ -150,9 +150,9 @@
                         <td>Costos Indirectos Permanentes</td>
                         <td class="text-danger text-end">-${{ (datos.costos_indirectos)|cop }}</td>
                     </tr>
-                    <tr class="border-top text-brand-black fw-bolder bg-light">
+                    <tr class="border-top text-brand-black fw-bolder bg-light" style="border-bottom: 2px solid var(--brand-primary) !important;">
                         <td class="p-3">Σ TOTAL SALIDAS Y DEDUCCIONES</td>
-                        <td class="text-danger text-end p-3 fs-5">-${{ (datos.total_salidas)|cop }}</td>
+                        <td class="text-danger text-end p-3 fs-5 font-mono-data">-${{ (datos.total_salidas)|cop }}</td>
                     </tr>
                 </tbody>
             </table>
@@ -270,7 +270,7 @@
                     <hr class="w-100 border-dark border-1 opacity-100">
                     <p class="mb-0 fw-bold">Verificado y Autorizado</p>
                     <p class="text-muted small mb-0">{{ current_user.nombre }}</p>
-                    <p class="text-muted" style="font-size: 0.7rem;">Administración General - SSC STORE</p>
+                    <p class="text-muted" style="font-size: 0.7rem;">Administración General - INFINITY GLASS</p>
                 </div>
             </div>
 

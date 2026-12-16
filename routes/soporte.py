@@ -786,3 +786,14 @@ def eliminar_servicio(id):
         flash(f'Error al eliminar servicio: {str(e)}', 'danger')
 
     return redirect(url_for('soporte_bp.index'))
+
+
+@soporte_bp.route('/ticket/<int:id>', methods=['GET'])
+@login_required
+def ticket(id):
+    if not _acceso_soporte():
+        flash('Acceso denegado.', 'danger')
+        return redirect(url_for('index'))
+
+    orden = SoporteTecnico.query.get_or_404(id)
+    return render_template('soporte/ticket.html', orden=orden)

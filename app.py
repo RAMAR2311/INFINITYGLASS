@@ -16,7 +16,7 @@ def create_app():
     # Configuración mediante variables de entorno (con fallback inteligente a SQLite si Postgres no está activo)
     app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-key-super-secreta')
     
-    raw_db_url = os.environ.get('DATABASE_URL') or os.environ.get('SQLALCHEMY_DATABASE_URI') or 'postgresql://postgres:admin123@localhost:5432/SSC-STORE'
+    raw_db_url = os.environ.get('DATABASE_URL') or os.environ.get('SQLALCHEMY_DATABASE_URI') or 'postgresql://postgres:admin123@localhost:5432/INFINITYGLASS'
     
     # Verificar si PostgreSQL está disponible
     if raw_db_url and raw_db_url.startswith('postgresql'):
@@ -218,7 +218,7 @@ def create_app():
     @app.context_processor
     def inject_pago_servidor():
         """
-        Lógica de control y vigencia de servidor Zenic para SSC STORE.
+        Lógica de control y vigencia de servidor Zenic para INFINITY GLASS.
         Incluye alerta preventiva 5 días antes del vencimiento, día de corte,
         5 días de gracia y enlace de aprobación vía WhatsApp.
         """
@@ -314,7 +314,7 @@ def create_app():
             url_aprobacion = url_for('legal_bp.confirmar_pago_servidor', token=token_pago)
 
         msg_wa = (
-            f"Hola Zenic S.A.S., adjunto comprobante de pago del servidor SSC STORE "
+            f"Hola Zenic S.A.S., adjunto comprobante de pago del servidor INFINITY GLASS "
             f"($100.000 COP - Periodo {periodo_token}).\n\n"
             f"Para aprobar y confirmar el pago en el sistema, haz clic aquí:\n"
             f"{url_aprobacion}"
@@ -538,16 +538,16 @@ if __name__ == '__main__':
         os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
         
         # Verificamos e instanciamos al Administrador si no existe
-        if not User.query.filter_by(email='admin@sscstore.com').first():
+        if not User.query.filter_by(email='admin@infinityglass.com').first():
             master_admin = User(
                 nombre='Administrador Principal',
-                email='admin@sscstore.com',
+                email='admin@infinityglass.com',
                 password_hash=generate_password_hash('Admin123'),
                 rol='admin' # Rol dictaminado por los requerimientos
             )
             db.session.add(master_admin)
             db.session.commit()
-            print("[INFO] Usuario maestro 'admin@sscstore.com' fue creado automáticamente.")
+            print("[INFO] Usuario maestro 'admin@infinityglass.com' fue creado automáticamente.")
             
     port = int(os.environ.get('PORT', 5001))
     print(f"\n[INFO] Servidor iniciado correctamente en puerto {port}.")

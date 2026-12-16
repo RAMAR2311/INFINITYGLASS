@@ -1,13 +1,13 @@
 {
-  "name": "SSC STORE POS",
-  "short_name": "SSC STORE",
-  "description": "SSC STORE - Todo en un solo lugar. Sistema POS, gestión comercial e inventario.",
+  "name": "INFINITY GLASS",
+  "short_name": "InfinityGlass",
+  "description": "INFINITY GLASS - Celulares, Accesorios y Servicio Técnico. Sistema POS, gestión comercial y taller técnico.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#FFFFFF",
-  "theme_color": "#FFB300",
+  "theme_color": "#0F172A",
   "icons": [
     {
       "src": "/static/img/icons/icon-192x192.png",

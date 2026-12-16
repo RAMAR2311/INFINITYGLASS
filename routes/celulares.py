@@ -918,7 +918,7 @@ def construir_whatsapp_cuenta(cliente, ultimo_abono=None, ultima_factura=None):
     if deuda <= 0:
         detalle_pago = f"Confirmamos tu pago/abono de ${float(ultimo_abono.monto):,.0f}. " if ultimo_abono else ""
         mensaje = (
-            f"Hola {cliente.nombre_o_razon_social}, te saludamos de SSC STORE.\n"
+            f"Hola {cliente.nombre_o_razon_social}, te saludamos de INFINITY GLASS.\n"
             f"{detalle_pago}Tu cuenta está completamente al día (Paz y salvo ✅).\n"
             f"Consulta tu estado de cuenta aquí: {public_url}"
         )
@@ -931,7 +931,7 @@ def construir_whatsapp_cuenta(cliente, ultimo_abono=None, ultima_factura=None):
             intro = "Te compartimos el resumen actualizado de tu cuenta."
         linea_venc = f"\nFecha límite de pago: {proximo_venc.strftime('%d/%m/%Y')}." if proximo_venc else ""
         mensaje = (
-            f"Hola {cliente.nombre_o_razon_social}, te saludamos de SSC STORE.\n"
+            f"Hola {cliente.nombre_o_razon_social}, te saludamos de INFINITY GLASS.\n"
             f"{intro}\n"
             f"Saldo pendiente actual: ${deuda:,.0f}.{linea_venc}\n"
             f"Consulta tus facturas y pagos en tiempo real aquí: {public_url}"

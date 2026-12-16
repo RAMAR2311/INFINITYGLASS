@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Gestión de Personal - SSC STORE<script>
+{% block title %}Gestión de Personal - INFINITY GLASS<script>
     const PERMISOS_DEFECTO = {{ permisos_por_rol | tojson }};
 
     function aplicarPermisosDefectoAlta(rol) {
@@ -75,7 +75,7 @@
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
             <div class="d-flex align-items-center gap-2 mb-1">
-                <span class="badge rounded-pill px-3 py-1" style="background: rgba(255, 179, 0, 0.14); color: #B45309; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px;">
+                <span class="badge rounded-pill px-3 py-1" style="background: rgba(2, 132, 199, 0.14); color: var(--brand-primary); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px;">
                     EQUIPO & ROLES
                 </span>
             </div>
@@ -101,7 +101,7 @@
             <div class="card border-0 shadow-sm rounded-4 h-100 bg-white" style="box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05) !important;">
                 <div class="card-header bg-white border-0 pt-4 px-4 pb-2">
                     <div class="d-flex align-items-center gap-3">
-                        <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 44px; height: 44px; background: rgba(255, 179, 0, 0.14); color: #D97706;">
+                        <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 44px; height: 44px; background: rgba(2, 132, 199, 0.14); color: #D97706;">
                             <i class="fa-solid fa-user-shield fs-5"></i>
                         </div>
                         <div>
@@ -126,7 +126,7 @@
                             <label class="form-label text-dark fw-bold small mb-1">Correo Empresarial (Login) <span class="text-danger">*</span></label>
                             <div class="input-group">
                                 <span class="input-group-text bg-light border-0 text-muted"><i class="fa-regular fa-envelope"></i></span>
-                                <input type="email" name="email" class="form-control bg-light border-0 py-2 fw-medium" required placeholder="ventas@sscstore.com" style="border-radius: 0 10px 10px 0;">
+                                <input type="email" name="email" class="form-control bg-light border-0 py-2 fw-medium" required placeholder="ventas@infinityglass.com" style="border-radius: 0 10px 10px 0;">
                             </div>
                         </div>
                         
@@ -200,7 +200,7 @@
                         </div>
                         
                         <div class="d-grid mt-auto pt-2">
-                            <button type="submit" class="btn py-2 fw-bold rounded-3 shadow-sm d-flex align-items-center justify-content-center gap-2" style="background: linear-gradient(135deg, #FFB300 0%, #F59E0B 100%); color: #0F172A; transition: all 0.2s ease; border: none;">
+                            <button type="submit" class="btn py-2 fw-bold rounded-3 shadow-sm d-flex align-items-center justify-content-center gap-2" style="background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%); color: #FFFFFF; transition: all 0.2s ease; border: none;">
                                 <i class="fa-solid fa-user-plus"></i> Otorgar Acceso
                             </button>
                         </div>
@@ -278,7 +278,7 @@
                                             <i class="fa-solid fa-dolly me-1"></i>Vendedor Bodega
                                         </span>
                                     {% elif vendedor.rol == 'admin' %}
-                                        <span class="badge rounded-pill px-3 py-1 fw-bold" style="background: rgba(255, 179, 0, 0.16); color: #B45309; font-size: 0.8rem;">
+                                        <span class="badge rounded-pill px-3 py-1 fw-bold" style="background: rgba(2, 132, 199, 0.16); color: var(--brand-primary); font-size: 0.8rem;">
                                             <i class="fa-solid fa-shield-halved me-1"></i>Administrador
                                         </span>
                                     {% else %}
@@ -403,7 +403,7 @@
                                             </div>
                                             <div class="modal-footer border-0 bg-light px-4 py-3">
                                                 <button type="button" class="btn btn-white bg-white border rounded-pill px-4 fw-bold text-secondary" data-bs-dismiss="modal">Cancelar</button>
-                                                <button type="submit" class="btn rounded-pill px-4 fw-bold shadow-sm" style="background: linear-gradient(135deg, #FFB300 0%, #F59E0B 100%); color: #0F172A; border: none;">Guardar Cambios y Permisos</button>
+                                                <button type="submit" class="btn rounded-pill px-4 fw-bold shadow-sm" style="background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%); color: #FFFFFF; border: none;">Guardar Cambios y Permisos</button>
                                             </div>
                                         </form>
                                     </div>
